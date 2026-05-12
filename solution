@@ -1,0 +1,23 @@
+import heapq
+arr=[4,5,5,2,4]
+ans=0
+n=len(arr)
+d={}
+hq=[]
+for i in range(n):
+    d[arr[i]]=d.get(arr[i],0)+1
+# store in the max heap 
+for k in d:
+    heapq.heappush(hq,(-k,d[k]))
+    
+while True:
+    l,f1=heapq.heappop(hq)
+    ans=ans+f1
+    sl,f2=heapq.heappop(hq)
+    val=f2+f1
+    heapq.heappush(hq,(sl,val))
+    if len(hq)==1:
+        break
+    
+print(ans)
+        
